@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SDB Maybank</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#705d00",
+            "primary-container": "#ffd700",
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            headline: ["Manrope"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-yellow-50 to-white min-h-screen font-sans">
+
+  <script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- NAVBAR -->
+  <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-yellow-100">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 bg-primary-container rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary">savings</span>
+        </div>
+        <div>
+          <h1 class="font-headline font-extrabold text-neutral-800 leading-tight">SDB Maybank</h1>
+          <p class="text-[11px] text-neutral-500">Sistem Reservasi Antrean</p>
+        </div>
+      </div>
+
+      <!-- MENU DESKTOP -->
+      <div class="hidden md:flex items-center gap-6">
+        <a href="dashboard.html" class="text-primary font-semibold">Dashboard</a>
+        <a href="history.html" class="text-neutral-600 hover:text-primary font-medium transition">Riwayat</a>
+        <button id="logout-btn" class="flex items-center gap-1 text-neutral-500 hover:text-red-600 font-medium transition">
+          <span class="material-symbols-outlined text-base">logout</span>
+          Keluar
+        </button>
+      </div>
+
+      <!-- MENU MOBILE -->
+      <button id="mobile-menu-btn" class="md:hidden text-neutral-700">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+
+    <!-- DROPDOWN MOBILE -->
+    <div id="mobile-dropdown" class="hidden md:hidden border-t border-neutral-100 px-4 py-3 bg-white">
+      <a href="dashboard.html" class="block py-2 text-primary font-semibold">Dashboard</a>
+      <a href="history.html" class="block py-2 text-neutral-600">Riwayat</a>
+      <button id="logout-mobile" class="text-red-600 font-medium pl-0 py-2 text-left">Keluar</button>
+    </div>
+  </nav>
+
+  <!-- KONTEN -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- HEADER -->
+    <div class="mb-8">
+      <h2 class="text-2xl md:text-3xl font-headline font-extrabold text-neutral-800">Selamat Datang, <span id="welcome-name">Nasabah</span></h2>
+      <p id="current-date" class="text-neutral-500 mt-1"></p>
+      <p id="current-time" class="text-primary font-semibold mt-1"></p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- FORM BOOKING -->
+      <div class="md:col-span-2 bg-white rounded-2xl shadow-md p-6 border border-yellow-100">
+        <h3 class="text-lg font-headline font-bold text-neutral-800 mb-5">
+          Buat Reservasi SDB
+        </h3>
+
+        <form id="booking-form" class="space-y-5">
+
+          <!-- JENIS BOOKING -->
+          <div>
+            <label class="block text-sm font-semibold text-neutral-700 mb-2">
+              Jenis Reservasi
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+              <input type="radio" name="booking-type" value="sameday" class="peer hidden" checked>
+              <div class="text-center text-sm py-2.5 rounded-lg border border-neutral-200 peer-checked:bg-primary-container peer-checked:text-primary peer-checked:border-primary-container transition">
+                Reservasi Hari Ini
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="booking-type" value="pre" class="peer hidden">
+              <div class="text-center text-sm py-2.5 rounded-lg border border-neutral-200 peer-checked:bg-primary-container peer-checked:text-primary peer-checked:border-primary-container transition">
+                Pre-Booking
+              </div>
+            </label>
+            </div>
+          </div>
+
+          <!-- PRE DATE -->
+          <div id="pre-date-section" class="hidden">
+            <label class="block text-sm font-semibold text-neutral-700 mb-2">
+              Tanggal Pre-Booking
+            </label>
+            <input
+              type="date"
+              id="pre-date"
+              class="w-full px-4 py-3 rounded-xl bg-neutral-100 border border-transparent focus:ring-2 focus:ring-primary outline-none"
+            >
+          </div>
+
+          <!-- SAMEDAY NOTE -->
+          <div id="sameday-note-section" class="hidden bg-yellow-50 border border-yellow-200 text-yellow-800 text-sm px-4 py-3 rounded-xl">
+            Reservasi hari ini minimal dilakukan 2 jam sebelum waktu kedatangan.
+          </div>
+
+          <!-- NAMA -->
+          <div>
+            <label class="block text-sm font-semibold text-neutral-700 mb-2">Nama Lengkap</label>
+            <input
+              type="text"
+              id="nama"
+              placeholder="Masukkan nama lengkap"
+              class="w-full px-4 py-3 rounded-xl bg-neutral-100 border border-transparent focus:ring-2 focus:ring-primary outline-none"
+            >
+          </div>
+
+          <!-- TELEPON -->
+          <div>
+            <label class="block text-sm font-semibold text-neutral-700 mb-2">Nomor Telepon</label>
+            <input
+              type="tel"
+              id="telepon"
+              placeholder="Contoh: 081234567890"
+              class="w-full px-4 py-3 rounded-xl bg-neutral-100 border border-transparent focus:ring-2 focus:ring-primary outline-none"
+            >
+          </div>
+
+          <!-- TANGGAL TAMPIL -->
+          <div class="flex items-center justify-between bg-neutral-50 rounded-xl px-4 py-3">
+            <span class="text-sm text-neutral-600">Tanggal</span>
+            <span id="selected-date" class="font-semibold text-neutral-800"></span>
+          </div>
+
+          <!-- SLOT WAKTU -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-semibold text-neutral-700">Pilih Waktu</label>
+              <span id="slot-count" class="text-xs text-primary font-semibold"></span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+              <button type="button" data-time="08:00" class="bg-white p-4 rounded-xl border border-neutral-200 text-left transition hover:bg-primary-container">
+                <div class="font-bold text-neutral-800">08:00</div>
+                <div class="slot-status text-xs mt-1 font-medium text-emerald-600">Tersedia</div>
+              </button>
+              <button type="button" data-time="09:00" class="bg-white p-4 rounded-xl border border-neutral-200 text-left transition hover:bg-primary-container">
+                <div class="font-bold text-neutral-800">09:00</div>
+                <div class="slot-status text-xs mt-1 font-medium text-emerald-600">Tersedia</div>
+              </button>
+              <button type="button" data-time="10:00" class="bg-white p-4 rounded-xl border border-neutral-200 text-left transition hover:bg-primary-container">
+                <div class="font-bold text-neutral-800">10:00</div>
+                <div class="slot-status text-xs mt-1 font-medium text-emerald-600">Tersedia</div>
+              </button>
+              <button type="button" data-time="11:00" class="bg-white p-4 rounded-xl border border-neutral-200 text-left transition hover:bg-primary-container">
+                <div class="font-bold text-neutral-800">11:00</div>
+                <div class="slot-status text-xs mt-1 font-medium text-emerald-600">Tersedia</div>
+              </button>
+              <button type="button" data-time="13:00" class="bg-white p-4 rounded-xl border border-neutral-200 text-left transition hover:bg-primary-container">
+                <div class="font-bold text-neutral-800">13:00</div>
+                <div class="slot-status text-xs mt-1 font-medium text-emerald-600">Tersedia</div>
+              </button>
+              <button type="button" data-time="14:00" class="bg-white p-4 rounded-xl border border-neutral-200 text-left transition hover:bg-primary-container">
+                <div class="font-bold text-neutral-800">14:00</div>
+                <div class="slot-status text-xs mt-1 font-medium text-emerald-600">Tersedia</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- WAKTU TERPILIH -->
+          <div class="flex items-center justify-between bg-primary/5 rounded-xl px-4 py-3">
+            <span class="text-sm text-neutral-600">Waktu Terpilih</span>
+            <span id="selected-time" class="font-bold text-primary">-</span>
+          </div>
+
+          <!-- TOMBOL -->
+          <div class="flex gap-3 pt-2">
+            <button
+              type="button"
+              id="cancel-booking"
+              class="flex-1 py-3 rounded-xl border border-neutral-300 text-neutral-600 font-semibold hover:bg-neutral-100 transition"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              id="confirm-booking"
+              class="flex-[2] py-3 rounded-xl bg-primary-container hover:brightness-95 text-primary font-bold transition shadow-lg"
+            >
+              Konfirmasi Reservasi
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- INFO SAMPING -->
+      <div class="space-y-6">
+        <div class="bg-white rounded-2xl shadow-md p-6 border border-yellow-100">
+          <div class="w-11 h-11 bg-primary-container rounded-xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-primary">info</span>
+          </div>
+          <h4 class="font-headline font-bold text-neutral-800 mb-2">Informasi</h4>
+          <p class="text-sm text-neutral-500 leading-relaxed">
+            Silakan isi data diri dan pilih waktu kedatangan untuk menggunakan Safe Deposit Box.
+          </p>
+        </div>
+
+        <div class="bg-primary text-white rounded-2xl shadow-md p-6">
+          <h4 class="font-headline font-bold mb-2">Butuh Bantuan?</h4>
+          <p class="text-sm text-yellow-100">
+            Hubungi petugas cabang Maybank jika mengalami kendala.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL SUKSES -->
+  <div id="success-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center">
+      <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <span class="material-symbols-outlined text-green-600 text-3xl">check_circle</span>
+      </div>
+      <h3 class="text-xl font-headline font-bold text-neutral-800">Berhasil!</h3>
+      <p class="text-neutral-500 text-sm mt-2">Reservasi Anda telah terdaftar.</p>
+      <p class="mt-4 text-lg font-bold text-primary">ID: <span id="modal-tracking-id"></span></p>
+      <button
+        id="modal-close-btn"
+        class="mt-6 w-full py-3 rounded-xl bg-primary-container text-primary font-bold hover:brightness-95 transition"
+      >
+        Lihat Riwayat
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

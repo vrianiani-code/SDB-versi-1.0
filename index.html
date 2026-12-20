@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDB Maybank</title>
+
+  <!-- Auto redirect ke halaman login -->
+  <meta http-equiv="refresh" content="0; url=login.html">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#705d00",
+            "primary-container": "#ffd700",
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            headline: ["Manrope"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-yellow-50 to-white min-h-screen flex items-center justify-center font-sans">
+
+  <div class="text-center">
+    <div class="w-20 h-20 bg-primary-container rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+      <span class="material-symbols-outlined text-primary text-4xl">savings</span>
+    </div>
+    <h1 class="text-2xl font-headline font-extrabold text-neutral-800">SDB Maybank</h1>
+    <p class="text-neutral-500 mt-1">Memuat sistem...</p>
+  </div>
+
+  <script>
+    // Pastikan langsung ke login
+    window.location.href = "login.html";
+  </script>
+
+</body>
+</html>

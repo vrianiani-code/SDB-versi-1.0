@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat - SDB Maybank</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#705d00",
+            "primary-container": "#ffd700",
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            headline: ["Manrope"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-yellow-50 to-white min-h-screen font-sans">
+
+  <script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- NAVBAR -->
+  <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-yellow-100">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 bg-primary-container rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary">savings</span>
+        </div>
+        <div>
+          <h1 class="font-headline font-extrabold text-neutral-800 leading-tight">SDB Maybank</h1>
+          <p class="text-[11px] text-neutral-500">Sistem Reservasi Antrean</p>
+        </div>
+      </div>
+
+      <!-- MENU DESKTOP -->
+      <div class="hidden md:flex items-center gap-6">
+        <a href="dashboard.html" class="text-neutral-600 hover:text-primary font-medium transition">Dashboard</a>
+        <a href="history.html" class="text-primary font-semibold">Riwayat</a>
+        <button id="logout-btn" class="flex items-center gap-1 text-neutral-500 hover:text-red-600 font-medium transition">
+          <span class="material-symbols-outlined text-base">logout</span>
+          Keluar
+        </button>
+      </div>
+
+      <!-- MENU MOBILE -->
+      <button id="mobile-menu-btn" class="md:hidden text-neutral-700">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+
+    <!-- DROPDOWN MOBILE -->
+    <div id="mobile-dropdown" class="hidden md:hidden border-t border-neutral-100 px-4 py-3 bg-white">
+      <a href="dashboard.html" class="block py-2 text-neutral-600">Dashboard</a>
+      <a href="history.html" class="block py-2 text-primary font-semibold">Riwayat</a>
+      <button id="logout-mobile" class="text-red-600 font-medium pl-0 py-2 text-left">Keluar</button>
+    </div>
+  </nav>
+
+  <!-- KONTEN -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- HEADER -->
+    <div class="mb-8">
+      <h2 class="text-2xl md:text-3xl font-headline font-extrabold text-neutral-800">
+        Riwayat Reservasi
+      </h2>
+      <p class="text-neutral-500 mt-1">
+        Lihat pemesanan aktif dan riwayat yang sudah selesai.
+      </p>
+    </div>
+
+    <!-- STATISTIK -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-white rounded-2xl shadow-md p-5 border border-yellow-100">
+        <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Aktif</p>
+        <p id="stat-active-count" class="text-3xl font-headline font-extrabold text-primary mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-5 border border-yellow-100">
+        <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Selesai</p>
+        <p id="stat-completed-count" class="text-3xl font-headline font-extrabold text-emerald-600 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-5 border border-yellow-100">
+        <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Total</p>
+        <p id="stat-total-count" class="text-3xl font-headline font-extrabold text-neutral-800 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- TABEL AKTIF -->
+    <div class="bg-white rounded-2xl shadow-md border border-yellow-100 overflow-hidden mb-8">
+      <div class="px-6 py-4 border-b border-neutral-100">
+        <h3 class="font-headline font-bold text-neutral-800">Pemesanan Aktif</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-neutral-50 text-neutral-600">
+            <tr>
+              <th class="p-4 text-center font-semibold">ID</th>
+              <th class="p-4 text-center font-semibold">Nama</th>
+              <th class="p-4 text-center font-semibold">Telepon</th>
+              <th class="p-4 text-center font-semibold">Jadwal</th>
+              <th class="p-4 text-center font-semibold">Status & Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="dynamic-history-table">
+            <tr>
+              <td colspan="5" class="p-8 text-center text-neutral-400 bg-white/50 italic">
+                Belum ada data antrian terbaru saat ini.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TABEL SELESAI -->
+    <div class="bg-white rounded-2xl shadow-md border border-yellow-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-neutral-100">
+        <h3 class="font-headline font-bold text-neutral-800">Riwayat Selesai</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-neutral-50 text-neutral-600">
+            <tr>
+              <th class="p-4 text-center font-semibold">ID</th>
+              <th class="p-4 text-center font-semibold">Nama</th>
+              <th class="p-4 text-center font-semibold">Telepon</th>
+              <th class="p-4 text-center font-semibold">Jadwal</th>
+              <th class="p-4 text-center font-semibold">Status</th>
+            </tr>
+          </thead>
+          <tbody id="completed-history-table">
+            <tr>
+              <td colspan="5" class="p-8 text-center text-neutral-400 bg-white/50 italic">
+                Belum ada riwayat.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL AKSI -->
+  <div id="action-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-action-title" class="text-lg font-headline font-bold text-neutral-800">
+          Judul
+        </h3>
+        <button id="modal-action-close" class="text-neutral-400 hover:text-neutral-700">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div id="modal-action-content" class="text-sm text-neutral-600">
+        Isi modal
+      </div>
+
+      <div class="flex justify-end gap-2 mt-6">
+        <button
+          id="modal-action-cancel"
+          class="px-4 py-2 rounded-lg border border-neutral-300 text-neutral-600 font-medium hover:bg-neutral-100 transition"
+        >
+          Batal
+        </button>
+        <button
+          id="modal-action-confirm"
+          class="px-4 py-2 rounded-lg bg-primary-container text-primary font-medium hover:opacity-90 transition"
+        >
+          Konfirmasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
